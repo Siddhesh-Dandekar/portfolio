@@ -46,3 +46,12 @@ coverage/
 
 # Claude Code local settings
 .claude/
+
+
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.vercel/
+project-thumbnails-smoke.png

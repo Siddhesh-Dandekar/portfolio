@@ -4,31 +4,31 @@ const projects = [
   {
     title: 'Youtube Clone',
     url:   'https://youtube-clone-steel-kappa-82.vercel.app/',
-    img:   'screenshots/youtube-clone.webp',
+    img:   'screenshots/youtube-clone-premium.jpg',
     stack: ['React', 'Tailwind CSS', 'YouTube API'],
   },
   {
     title: 'Weather Application',
     url:   'https://siddhesh-dandekar.github.io/Weather-Forecast-Application/',
-    img:   'screenshots/weather-app.webp',
+    img:   'screenshots/weather-app-premium.jpg',
     stack: ['JavaScript', 'OpenWeather API', 'CSS'],
   },
   {
     title: 'Online Library',
     url:   'https://onlinelibrarysystem-react.netlify.app/',
-    img:   'screenshots/online-library.webp',
+    img:   'screenshots/online-library-premium.jpg',
     stack: ['React', 'Node.js', 'MongoDB'],
   },
   {
     title: 'Shoppy Globe Ecommerce',
     url:   'https://shoppyglobe-ecommerce.netlify.app/',
-    img:   'screenshots/shoppy-globe.webp',
+    img:   'screenshots/shoppy-globe-premium.jpg',
     stack: ['React', 'Redux', 'Node.js'],
   },
   {
     title: 'Rock Paper Scissors',
     url:   'https://siddhesh-dandekar.github.io/Rock-Paper-Scissors/',
-    img:   'screenshots/rock-paper-scissors.webp',
+    img:   'screenshots/rock-paper-scissors-premium.jpg',
     stack: ['JavaScript', 'HTML', 'CSS'],
   },
 ];
