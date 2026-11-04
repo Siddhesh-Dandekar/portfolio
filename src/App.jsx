@@ -4,7 +4,6 @@ import Body from './components/body';
 import Footer from './components/footer';
 import CustomCursor from './components/CustomCursor';
 import ScrollProgress from './components/ScrollProgress';
-import SpotifyWidget from './components/SpotifyWidget';
 
 function App() {
   return (
@@ -13,7 +12,6 @@ function App() {
       <CustomCursor />
       <Header />
       <Body />
-      <SpotifyWidget />
       <Footer />
     </div>
   );

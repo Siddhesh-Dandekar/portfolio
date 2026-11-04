@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import DevQuotes from './DevQuotes';
 
 /* ── Typewriter hook ──────────────────────────────────────────────────── */
@@ -26,41 +26,6 @@ function useTypewriter(text, speed = 100, delay = 600) {
   return { displayed, showCursor };
 }
 
-/* ── Counter hook (triggers on scroll into view) ──────────────────────── */
-function useCountUp(target, duration = 1200) {
-  const [count, setCount] = useState(0);
-  const [hasRun, setHasRun] = useState(false);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasRun) {
-          setHasRun(true);
-          const start = performance.now();
-          const step = (now) => {
-            const progress = Math.min((now - start) / duration, 1);
-            // ease-out curve
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.round(eased * target));
-            if (progress < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [target, duration, hasRun]);
-
-  return { count, ref };
-}
-
 /* ── Dynamic greeting ────────────────────────────────────────────────── */
 function getGreeting() {
   const hour = new Date().getHours();
@@ -75,13 +40,10 @@ function Section1() {
   const { displayed, showCursor } = useTypewriter('Siddhesh.', 110, 800);
   const greeting = getGreeting();
 
-  const stat1 = useCountUp(12, 1000);
-  const stat2 = useCountUp(3, 800);
-
   const stats = [
-    { num: stat1.count + '+', label: 'Projects Shipped', ref: stat1.ref },
-    { num: stat2.count,       label: 'Years Experience', ref: stat2.ref },
-    { num: '∞',               label: 'Dedication',       ref: null      },
+    { num: 'React', label: 'Frontend' },
+    { num: 'Node.js', label: 'Backend' },
+    { num: 'Monitoring', label: 'Operations' },
   ];
 
   return (
@@ -92,7 +54,7 @@ function Section1() {
 
         {/* Left — text */}
         <div className="sm-hero-left fade-up-1">
-          <p className="sm-eyebrow">Full Stack Developer</p>
+          <p className="sm-eyebrow">Software Developer · Mumbai</p>
 
           <h1
             className="font-display"
@@ -108,9 +70,9 @@ function Section1() {
           </h1>
 
           <p style={{ fontSize: '14px', fontWeight: 300, color: 'var(--color-muted)', lineHeight: 1.85, margin: 0, maxWidth: '400px' }}>
-            Full-stack developer building production React and Node apps. I ship real features
-            like auth, payments, streaming, and search, with a focus on what happens after deploy:
-            monitoring, performance, and reliability.
+            Software Developer at Lumex Diamond Services Private Limited, building React,
+            Next.js and Node.js applications for diamond and jewellery operations. My work
+            spans storefronts, payments, inventory workflows, SEO and monitoring.
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
@@ -123,7 +85,7 @@ function Section1() {
               Let&apos;s Connect
             </a>
             <a
-              href="https://drive.google.com/file/d/1-FI7S0JL05gazTyoDf2DoL9Nc5glim7C/view?usp=sharing"
+              href={`${import.meta.env.BASE_URL}siddhesh-dandekar-resume.pdf`}
               target="_blank"
               rel="noopener noreferrer"
               className="sm-btn-ghost"
@@ -136,7 +98,7 @@ function Section1() {
         {/* Right — profile photo */}
         <div className="sm-hero-right fade-up-2">
           <img
-            src="image.png"
+            src={`${import.meta.env.BASE_URL}image.png`}
             alt="Siddhesh"
             style={{ maxWidth: '260px', width: '100%', display: 'block' }}
           />
@@ -146,8 +108,8 @@ function Section1() {
       {/* ── Stats bar ── */}
       <div className="sm-stats-bar fade-up-3">
         <div className="sm-stats-row">
-          {stats.map(({ num, label, ref }) => (
-            <div key={label} ref={ref} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          {stats.map(({ num, label }) => (
+            <div key={label} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <span className="font-display" style={{ fontSize: '28px', fontWeight: 300, color: 'var(--color-text)', lineHeight: 1 }}>
                 {num}
               </span>

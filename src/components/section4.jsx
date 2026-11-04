@@ -7,7 +7,7 @@ const education = [
   {
     year: '2020',
     title: 'Dr. D. Y. Patil Polytechnic',
-    sub:   'Diploma in Electronics Engineering — 81.53%',
+    sub:   'Diploma in Electronics Engineering — 85.94%',
   },
   {
     year: '2017',

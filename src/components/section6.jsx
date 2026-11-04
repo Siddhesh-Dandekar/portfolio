@@ -2,16 +2,22 @@ import ScrollReveal from './ScrollReveal';
 
 const projects = [
   {
-    title: 'Youtube Clone',
+    title: 'YouTube-Inspired Video Platform',
     url:   'https://youtube-clone-steel-kappa-82.vercel.app/',
+    source: 'https://github.com/Siddhesh-Dandekar/Youtube-clone',
+    date: 'January 2025',
     img:   'screenshots/youtube-clone-premium.jpg',
-    stack: ['React', 'Tailwind CSS', 'YouTube API'],
+    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'],
+    description: 'Video uploads, playback, search, subscriptions and personalized recommendations with JWT authentication.',
   },
   {
     title: 'Weather Application',
     url:   'https://siddhesh-dandekar.github.io/Weather-Forecast-Application/',
+    source: 'https://github.com/Siddhesh-Dandekar/Weather-Forecast-Application',
+    date: 'September 2024',
     img:   'screenshots/weather-app-premium.jpg',
-    stack: ['JavaScript', 'OpenWeather API', 'CSS'],
+    stack: ['JavaScript', 'OpenWeatherMap API', 'HTML', 'CSS'],
+    description: 'Current-location weather and city search with hourly updates and seven-day forecasts.',
   },
   {
     title: 'Online Library',
@@ -22,8 +28,27 @@ const projects = [
   {
     title: 'Shoppy Globe Ecommerce',
     url:   'https://shoppyglobe-ecommerce.netlify.app/',
+    source: 'https://github.com/Siddhesh-Dandekar/shoppyglobe-ecommerce',
+    date: 'November 2024',
     img:   'screenshots/shoppy-globe-premium.jpg',
-    stack: ['React', 'Redux', 'Node.js'],
+    stack: ['React', 'Redux', 'Node.js', 'Express', 'MongoDB'],
+    description: 'Responsive product browsing, cart management and checkout with React Router and Redux.',
+  },
+  {
+    title: 'Real-time School Bus Tracking System',
+    url: 'https://github.com/Siddhesh-Dandekar/Bus-Tracking-System',
+    date: 'June 2024',
+    imageLabel: 'GPS Tracking',
+    stack: ['C++', 'PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript', 'XIAO ESP32'],
+    description: 'Designed a GPS-based system to help parents and administrators monitor school bus locations.',
+  },
+  {
+    title: 'Student Food Ordering Service',
+    url: 'https://github.com/Siddhesh-Dandekar/Tiffen-Service-for-College-Student',
+    date: 'June 2023',
+    imageLabel: 'Digital Wallet',
+    stack: ['PHP', 'HTML', 'CSS', 'JavaScript', 'MySQL'],
+    description: 'Campus food ordering with scheduled delivery and a digital wallet for cashless payments and fund management.',
   },
   {
     title: 'Rock Paper Scissors',
@@ -45,7 +70,7 @@ function Section6() {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 460px), 1fr))', gap: '24px' }}>
-        {projects.map(({ title, url, img, stack }, i) => (
+        {projects.map(({ title, url, source, date, img, imageLabel, stack, description }, i) => (
           <ScrollReveal key={title} delay={i * 0.08}>
             <a
               href={url}
@@ -60,8 +85,8 @@ function Section6() {
 
               {/* Screenshot */}
               <div className="sm-project-screenshot-img-wrap">
-                <img
-                  src={img}
+                {img ? <img
+                  src={`${import.meta.env.BASE_URL}${img}`}
                   alt={title}
                   loading="lazy"
                   onError={(e) => {
@@ -74,22 +99,34 @@ function Section6() {
                       </div>
                     `;
                   }}
-                />
+                /> : (
+                  <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '12px' }}>
+                    <span className="font-display" style={{ fontSize: '38px', fontWeight: 300, color: 'var(--color-accent)' }}>{imageLabel}</span>
+                    <span className="sm-skill-label">Project source on GitHub</span>
+                  </div>
+                )}
               </div>
 
               {/* Card body */}
               <div className="sm-project-screenshot-body">
                 <div>
                   <h3 className="sm-project-title">{title}</h3>
+                  {date && <p style={{ fontSize: '11px', color: 'var(--color-subtle)', margin: '4px 0 8px' }}>{date}</p>}
+                  {description && <p style={{ fontSize: '13px', color: 'var(--color-muted)', lineHeight: 1.6, margin: '8px 0' }}>{description}</p>}
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }}>
                     {stack.map(t => (
                       <span key={t} className="sm-pill" style={{ fontSize: '11px', padding: '2px 8px' }}>{t}</span>
                     ))}
                   </div>
                 </div>
-                <span className="sm-project-screenshot-visit">Visit ↗</span>
+                <span className="sm-project-screenshot-visit">{img ? 'Visit' : 'Source'} ↗</span>
               </div>
             </a>
+            {source && (
+              <a href={source} target="_blank" rel="noopener noreferrer" className="sm-project-link" style={{ display: 'inline-block', marginTop: '10px' }}>
+                View source on GitHub ↗
+              </a>
+            )}
           </ScrollReveal>
         ))}
       </div>

@@ -19,7 +19,7 @@ function Header() {
     { label: 'Certs',    href: '#certifications' },
     { label: 'Contact',  href: '#contact' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/siddhesh-dandekar/', external: true },
-    { label: 'Resume',   href: 'https://drive.google.com/file/d/1-FI7S0JL05gazTyoDf2DoL9Nc5glim7C/view?usp=sharing', external: true },
+    { label: 'Resume',   href: `${import.meta.env.BASE_URL}siddhesh-dandekar-resume.pdf`, external: true },
   ];
 
   return (
