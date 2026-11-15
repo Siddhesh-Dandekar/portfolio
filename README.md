@@ -2,7 +2,7 @@
 
 Personal portfolio for my software development experience, projects and technical skills. Built with React, Vite and Tailwind CSS.
 
-[Portfolio](https://siddhesh-dandekar.github.io/portfolio/) · [GitHub](https://github.com/Siddhesh-Dandekar) · [LinkedIn](https://www.linkedin.com/in/siddhesh-dandekar/)
+[Portfolio](https://siddhesh-dandekar.github.io/) · [GitHub](https://github.com/Siddhesh-Dandekar) · [LinkedIn](https://www.linkedin.com/in/siddhesh-dandekar/)
 
 ## Local development
 
@@ -17,7 +17,9 @@ Run `npm run build` to create `dist`, `npm run preview` to preview the productio
 
 ## Deployment
 
-The GitHub Actions workflow builds `main` and publishes `dist` to GitHub Pages. In repository **Settings → Pages**, choose **GitHub Actions** as the source. No deployment secrets are required.
+The main portfolio at [siddhesh-dandekar.github.io](https://siddhesh-dandekar.github.io/) is published from the [user-site repository](https://github.com/Siddhesh-Dandekar/siddhesh-dandekar.github.io). Run its **Deploy portfolio to GitHub Pages** workflow to publish the latest `main` from this repository.
+
+This repository's GitHub Actions workflow publishes every push to `main` at the original [project URL](https://siddhesh-dandekar.github.io/portfolio/). Its Pages source is **GitHub Actions**.
 
 The workflow sets `VITE_BASE_PATH=/portfolio/` for project Pages hosting. Ordinary builds default to `/`, so existing root-hosted deployments such as Vercel remain compatible. To preview the Pages build locally:
 
